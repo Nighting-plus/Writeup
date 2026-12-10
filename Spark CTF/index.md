@@ -23,22 +23,18 @@ Spark CTF 训练赛的个人解题记录，按周整理，Web 与 Pwn 为主。�
 ## 题目索引
 
 ### Week 1
-
 - **Web**：FLAG 怪盗团·一 ｜ 太棒了，我逐渐理解一切 ｜ 小雷的 vibe coding 之旅 (1) ｜ 还有谁想当管理员 ｜ 废弃的网站
 - **Pwn**：level up？ ｜ 哪边是好的 ｜ Abyss Shellcode ｜ Heavensdoor
 
 ### Week 2
-
 - **Web**：FLAG 怪盗团·二 ｜ 大爷模拟器 ｜ 小雷的 vibe coding 之旅 (2) ｜ ez_upload
 - **Pwn**：未公开手稿 ｜ 宇宙射线·一
 
 ### Week 3
-
 - **Web**：qingshu 的博客 ｜ 小雷的 vibe coding 之旅 (3) ｜ 还有谁想当管理员-next ｜ FLAG 怪盗团·三 ｜ Rhine Lab
 - **Pwn**：calc...不对，这不是2025年 ｜ Call My Name ｜ Shellcode;Gate ｜ 根本没有这种ELF
 
 ### Week 4
-
 - **Web**：Moc OS ｜ nostalgia ｜ FLAG 怪盗团·四 ｜ 空城计 ｜ 还有谁想当管理员-pro
 
 ## 关于图片
