@@ -52,9 +52,17 @@ def main():
     if os.path.abspath(args.out).lower() == os.path.abspath(SRC).lower():
         raise SystemExit("输出目录不能是原目录")
 
+    # 注意：保留输出目录里的 .git，否则重新脱敏会把本地仓库和远端配置一起删掉
     if os.path.exists(args.out):
-        shutil.rmtree(args.out)
-    shutil.copytree(SRC, args.out, ignore=shutil.ignore_patterns(".git"))
+        for name in os.listdir(args.out):
+            if name == ".git":
+                continue
+            p = os.path.join(args.out, name)
+            if os.path.isdir(p):
+                shutil.rmtree(p)
+            else:
+                os.remove(p)
+    shutil.copytree(SRC, args.out, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git"))
 
     total = {"flag": 0, "ip": 0, "domain": 0}
     changed = 0
