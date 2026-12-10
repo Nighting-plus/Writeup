@@ -59,6 +59,14 @@ def process(name, src_root):
         shutil.rmtree(dst)
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "scripts", ".gitignore", ".gitattributes"))
 
+    # Jekyll 约定：目录的首页必须是 index.md，README.md 不会被当首页
+    readme = os.path.join(dst, "README.md")
+    if os.path.exists(readme):
+        idx = os.path.join(dst, "index.md")
+        if os.path.exists(idx):
+            os.remove(idx)
+        os.replace(readme, idx)
+
     total = {"flag": 0, "ip": 0, "domain": 0}
     files = 0
     for root, _dirs, names in os.walk(dst):
