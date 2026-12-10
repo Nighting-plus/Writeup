@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sanitize.py —— 把 wp 复制一份并脱敏，用来做「可公开版」。
+r"""sanitize.py —— 从「原稿目录」生成「可公开版」，并按赛事分目录放进仓库。
+
+原稿目录（含 flag、IP、靶机域名，只在本机）
+    E:\CTF\writeup\<赛事名>\*.md
+仓库目录（本文件所在仓库的根）
+    <repo>\<赛事名>\*.md
 
 用法：
-    python sanitize.py                    # 复制到 ../Spark CTF-public 并脱敏
-    python sanitize.py --out D:/pub       # 指定输出目录
+    python scripts/sanitize.py                 # 处理原稿目录下所有赛事子目录
+    python scripts/sanitize.py --only "Spark CTF"
+    python scripts/sanitize.py --src D:/other --only abc
 
 处理三样东西：
-    1. flag{...}            -> flag{***REDACTED***}
-    2. 裸 IP / IP:端口       -> 0.0.0.0 / 0.0.0.0:0000
-    3. 靶机域名              -> example.com
-原目录一个字节都不改。
+    1. flag{...}   -> flag{***REDACTED***}
+    2. 裸 IP[:端口] -> 0.0.0.0
+    3. 靶机域名    -> example.com
+原稿目录一个字节都不改。仓库根目录的 .git 不会被动（脚本只动 <repo>/<赛事名>/）。
 """
 import argparse
 import os
@@ -18,72 +24,83 @@ import re
 import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.dirname(HERE)
+OUT_ROOT = os.path.dirname(HERE)          # 仓库根 = scripts 的父目录
+DEFAULT_SRC = r"E:\CTF\writeup"           # 原稿根目录，换机器改这一行
 
 FLAG_RE = re.compile(r"flag\{[^}]*\}", re.IGNORECASE)
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{2,5})?\b")
-# 常见靶场/临时域名后缀，按需补充
 DOMAIN_RE = re.compile(
     r"\b(?:[a-z0-9-]+\.)+(?:bxs\.team|ngrok\.io|trycloudflare\.com|natappfree\.cc|vip\.natapp\.cn)\b",
     re.IGNORECASE,
 )
 
-REPLACERS = [
-    (FLAG_RE, "flag{***REDACTED***}"),
-    (DOMAIN_RE, "example.com"),
-    (IP_RE, "0.0.0.0"),
-]
-
 
 def sanitize_text(text):
     hits = {"flag": 0, "ip": 0, "domain": 0}
-    for pattern, repl in REPLACERS:
-        key = "flag" if pattern is FLAG_RE else ("domain" if pattern is DOMAIN_RE else "ip")
+    for key, pattern, repl in (
+        ("flag", FLAG_RE, "flag{***REDACTED***}"),
+        ("domain", DOMAIN_RE, "example.com"),
+        ("ip", IP_RE, "0.0.0.0"),
+    ):
         text, n = pattern.subn(repl, text)
         hits[key] += n
     return text, hits
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(SRC), os.path.basename(SRC) + "-public"))
-    args = ap.parse_args()
+def process(name, src_root):
+    src = os.path.join(src_root, name)
+    dst = os.path.join(OUT_ROOT, name)
+    if not os.path.isdir(src):
+        print(f"[skip] {name}: 原稿目录不存在")
+        return
 
-    if os.path.abspath(args.out).lower() == os.path.abspath(SRC).lower():
-        raise SystemExit("输出目录不能是原目录")
-
-    # 注意：保留输出目录里的 .git，否则重新脱敏会把本地仓库和远端配置一起删掉
-    if os.path.exists(args.out):
-        for name in os.listdir(args.out):
-            if name == ".git":
-                continue
-            p = os.path.join(args.out, name)
-            if os.path.isdir(p):
-                shutil.rmtree(p)
-            else:
-                os.remove(p)
-    shutil.copytree(SRC, args.out, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git"))
+    # 清空旧的目标子目录（仓库根的 .git 不在这里，安全）
+    if os.path.exists(dst):
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "scripts", ".gitignore", ".gitattributes"))
 
     total = {"flag": 0, "ip": 0, "domain": 0}
-    changed = 0
-    for name in os.listdir(args.out):
-        if not name.lower().endswith(".md"):
-            continue
-        path = os.path.join(args.out, name)
-        with open(path, "r", encoding="utf-8") as f:
-            old = f.read()
-        new, hits = sanitize_text(old)
-        if new != old:
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(new)
-            changed += 1
-            print(f"  {name}: flag={hits['flag']} ip={hits['ip']} domain={hits['domain']}")
-        for k in total:
-            total[k] += hits[k]
+    files = 0
+    for root, _dirs, names in os.walk(dst):
+        for fn in names:
+            if not fn.lower().endswith(".md"):
+                continue
+            p = os.path.join(root, fn)
+            with open(p, "r", encoding="utf-8") as f:
+                old = f.read()
+            new, hits = sanitize_text(old)
+            if new != old:
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(new)
+                files += 1
+            for k in total:
+                total[k] += hits[k]
+    print(
+        f"[ok] {name}: {files} 个 md 改动 | flag {total['flag']} / IP {total['ip']} / 域名 {total['domain']}"
+    )
 
-    print(f"\n共处理 {changed} 个文件 -> {args.out}")
-    print(f"总计：flag {total['flag']} / IP {total['ip']} / 域名 {total['domain']}")
-    print("注意：脱敏只是减少泄漏面，公开前请自己再通读一遍（尤其是截图里可能带 flag）。")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=DEFAULT_SRC, help="原稿根目录")
+    ap.add_argument("--only", default=None, help="只处理某个赛事子目录")
+    args = ap.parse_args()
+
+    if not os.path.isdir(args.src):
+        raise SystemExit(f"原稿根目录不存在: {args.src}")
+
+    if args.only:
+        names = [args.only]
+    else:
+        names = sorted(
+            d for d in os.listdir(args.src)
+            if os.path.isdir(os.path.join(args.src, d)) and not d.startswith(".")
+        )
+
+    for name in names:
+        process(name, args.src)
+
+    print("\n提醒：截图无法自动脱敏，公开前自己翻一遍有没有 flag 明文。")
 
 
 if __name__ == "__main__":
