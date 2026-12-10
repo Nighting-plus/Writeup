@@ -1,14 +1,19 @@
 title: Writeups
 description: CTF 解题记录 · Web / Pwn
-theme: jekyll-theme-hacker
-markdown: kramdown
 
-# 让 md 之间的相对链接自动变成 .html，站点里点得通
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+
 plugins:
   - jekyll-relative-links
 relative_links:
   enabled: true
+  collections: false
 
 exclude:
+  - README.md
   - scripts
   - .gitignore

@@ -1,3 +1,8 @@
+---
+layout: default
+title: "Web"
+---
+
 # Web
 ## qingshu 的博客
 1.收集信息

@@ -1,3 +1,8 @@
+---
+layout: default
+title: "Week 1"
+---
+
 # Week 1
 ## Web
 ### FLAG 怪盗团·一

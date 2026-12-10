@@ -1,3 +1,8 @@
+---
+layout: default
+title: "Spark CTF Writeups"
+---
+
 # Spark CTF Writeups
 
 Spark CTF 训练赛的个人解题记录，按周整理，Web 与 Pwn 为主。每篇尽量写清三件事：**怎么发现**、**payload 为什么有效**、**踩了什么坑**。

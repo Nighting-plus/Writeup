@@ -47,6 +47,24 @@ def sanitize_text(text):
     return text, hits
 
 
+def _first_heading(text):
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("# "):
+            return s[2:].strip()
+    return None
+
+
+def with_front_matter(text, fallback_title):
+    """Jekyll 只渲染带 front matter 的文件，没有就补一个（title 取第一个 H1）。"""
+    if text.lstrip().startswith("---"):
+        return text
+    title = _first_heading(text) or fallback_title
+    title = str(title).replace('"', "'").strip()
+    head = '---\nlayout: default\ntitle: "%s"\n---\n\n' % title
+    return head + text
+
+
 def process(name, src_root):
     src = os.path.join(src_root, name)
     dst = os.path.join(OUT_ROOT, name)
@@ -77,6 +95,7 @@ def process(name, src_root):
             with open(p, "r", encoding="utf-8") as f:
                 old = f.read()
             new, hits = sanitize_text(old)
+            new = with_front_matter(new, name)
             if new != old:
                 with open(p, "w", encoding="utf-8") as f:
                     f.write(new)

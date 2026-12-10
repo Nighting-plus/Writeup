@@ -1,3 +1,8 @@
+---
+layout: default
+title: "Web"
+---
+
 # Web
 ## FLAG 怪盗团·二
 1.分析题目

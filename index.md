@@ -1,24 +1,21 @@
+---
+layout: default
+title: Writeups · CTF 解题记录
+---
+
 # Writeups
 
-CTF 训练赛的解题记录，按赛事整理。
+把每一场比赛里「怎么发现、为什么有效、卡在哪」记下来。  
+不写流水账，只留能复盘的判断。
 
 ## 赛事
 
-- [Spark CTF](Spark%20CTF/) — 2026-10 · 29 题（Web 19 · Pwn 10）
+- [Spark CTF](Spark%20CTF/) ｜ 2026-10 ｜ 29 题（Web 19 · Pwn 10）
 
-## 说明
+## 关于
 
-- 题目均来自公开 CTF 训练平台，使用官方靶机；靶机赛后已下线。
-- 正文中的 flag 已脱敏为 `flag{***REDACTED***}`。
+- 题目均来自**公开的 CTF 训练平台**，使用官方提供的靶机，赛后已下线。
+- 正文中的 flag 已统一脱敏为 `flag{***REDACTED***}`（截图未处理）。
 - 仅作个人学习记录，不含任何针对未授权目标的测试。
 
-## 目录
-
-```
-Writeup/
-├── Spark CTF/          ← 一个赛事一个目录
-│   ├── index.md
-│   ├── week1.md … week4.md
-│   └── images/
-└── scripts/sanitize.py ← 生成脱敏版的脚本
-```
+> 想看某一题的思路？从上面进赛事目录，按周翻开即可。
