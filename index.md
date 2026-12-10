@@ -4,7 +4,7 @@ CTF 训练赛的解题记录，按赛事整理。
 
 ## 赛事
 
-- [Spark CTF](<Spark CTF/index.md>) — 2026-10 · 29 题（Web 19 · Pwn 10）
+- [Spark CTF](Spark%20CTF/) — 2026-10 · 29 题（Web 19 · Pwn 10）
 
 ## 说明
 
