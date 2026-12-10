@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Web"
+crumb: "Spark CTF"
+crumb_url: "/Spark%20CTF/"
 ---
 
 # Web

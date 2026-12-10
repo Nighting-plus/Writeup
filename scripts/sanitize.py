@@ -55,13 +55,16 @@ def _first_heading(text):
     return None
 
 
-def with_front_matter(text, fallback_title):
+def with_front_matter(text, fallback_title, crumb=None, crumb_url=None):
     """Jekyll 只渲染带 front matter 的文件，没有就补一个（title 取第一个 H1）。"""
     if text.lstrip().startswith("---"):
         return text
     title = _first_heading(text) or fallback_title
     title = str(title).replace('"', "'").strip()
-    head = '---\nlayout: default\ntitle: "%s"\n---\n\n' % title
+    head = '---\nlayout: default\ntitle: "%s"\n' % title
+    if crumb:
+        head += 'crumb: "%s"\ncrumb_url: "%s"\n' % (crumb, crumb_url)
+    head += '---\n\n'
     return head + text
 
 
@@ -95,7 +98,11 @@ def process(name, src_root):
             with open(p, "r", encoding="utf-8") as f:
                 old = f.read()
             new, hits = sanitize_text(old)
-            new = with_front_matter(new, name)
+            rel = os.path.relpath(p, dst).replace(os.sep, "/")
+            is_index = rel.lower() == "index.md"
+            crumb = None if is_index else name
+            crumb_url = "/" + name.replace(" ", "%20") + "/" if not is_index else None
+            new = with_front_matter(new, name, crumb, crumb_url)
             if new != old:
                 with open(p, "w", encoding="utf-8") as f:
                     f.write(new)

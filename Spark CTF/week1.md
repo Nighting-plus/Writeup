@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Week 1"
+crumb: "Spark CTF"
+crumb_url: "/Spark%20CTF/"
 ---
 
 # Week 1

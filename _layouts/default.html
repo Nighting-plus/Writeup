@@ -11,25 +11,28 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="dot"></span>Writeups
-    </a>
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="dot"></span>Writeups</a>
     <nav class="nav">
-      <a href="{{ '/' | relative_url }}">首页</a>
-      <a href="{{ '/Spark%20CTF/' | relative_url }}">Spark CTF</a>
+      <a href="{{ '/' | relative_url }}" data-nav="home">首页</a>
+      <a href="{{ '/Spark%20CTF/' | relative_url }}" data-nav="spark">Spark CTF</a>
       <a class="gh" href="https://github.com/Nighting-plus/Writeup" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
   <main class="page">
+    {% if page.crumb %}
+    <nav class="crumb">
+      <a href="{{ page.crumb_url | relative_url }}">{{ page.crumb }}</a>
+      <span class="sep">›</span>
+      <span class="cur">{{ page.title }}</span>
+    </nav>
+    {% endif %}
     <article class="content" id="content">
       {{ content }}
     </article>
   </main>
 
-  <footer class="foot">
-    <span>个人学习记录 · 仅限授权环境</span>
-  </footer>
+  <footer class="foot">个人学习记录 · 仅限授权环境</footer>
 
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
