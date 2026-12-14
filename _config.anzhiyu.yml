@@ -1,0 +1,196 @@
+# AnZhiYu 主题配置（对齐 ghsc223311.github.io 的浅色玻璃卡片风）
+
+menu:
+  首页: / || anzhiyu-icon-house-chimney
+  隧道: /archives/ || anzhiyu-icon-box-archive
+  分类: /categories/ || anzhiyu-icon-shapes
+  标签: /tags/ || anzhiyu-icon-tags
+  Spark CTF: /spark-ctf/ || anzhiyu-icon-flag
+
+nav:
+  enable: false
+  menu:
+    - title: 项目
+      item:
+        - name: Writeup
+          link: https://github.com/Nighting-plus/Writeup
+          icon: /img/favicon.svg
+    - title: 导航
+      item:
+        - name: Spark CTF
+          link: /spark-ctf/
+          icon: /img/favicon.svg
+
+social:
+  Github: https://github.com/Nighting-plus/Writeup || anzhiyu-icon-github
+
+author_status:
+  enable: true
+  statusImg: /img/avatar.jpg
+  skills:
+    - CTF / Writeup
+    - Web / Pwn / Reverse
+    - "GitHub: Nighting-plus"
+
+aside:
+  card_author:
+    enable: true
+    description: CTF 解题记录，专注 Web / Pwn / Reverse。把怎么发现、为什么有效、踩了什么坑写下来。
+    name_link: /
+
+favicon: /img/favicon.svg
+
+avatar:
+  img: /img/avatar.jpg
+  effect: true
+
+preloader:
+  enable: true
+  source: 2
+  avatar: /img/avatar.jpg
+
+# 首页与封面
+index_img: false
+default_top_img: false
+cover:
+  index_enable: true
+  aside_enable: false
+  archives_enable: false
+  position: both
+
+index_post_content:
+  method: 1
+  length: 320
+
+article_double_row: true
+
+home_top:
+  enable: true
+  timemode: date
+  title: Nighting-plus
+  subTitle: CTF Writeups · Web / Pwn / Reverse
+  siteText: 保持好奇，把思路留下来。
+  category:
+    - name: Spark CTF
+      path: /categories/Spark-CTF/
+      shadow: var(--anzhiyu-shadow-blue)
+      class: blue
+      icon: anzhiyu-icon-dove
+    - name: 标签
+      path: /tags/
+      shadow: var(--anzhiyu-shadow-red)
+      class: red
+      icon: anzhiyu-icon-tags
+    - name: 归档
+      path: /archives/
+      shadow: var(--anzhiyu-shadow-green)
+      class: green
+      icon: anzhiyu-icon-box-archive
+
+# 阅读与代码
+highlight_theme: light
+highlight_copy: true
+highlight_lang: true
+highlight_shrink: false
+highlight_height_limit: 420
+code_word_wrap: true
+
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: false
+
+post_meta:
+  page:
+    date_type: created
+    date_format: simple
+    categories: true
+    tags: true
+    label: false
+  post:
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+    unread: false
+
+post_copyright:
+  enable: false
+
+# 主题色：与参考站一致的蓝紫色
+theme_color:
+  enable: true
+  main: "#425AEF"
+  dark_main: "#f2b94b"
+  paginator: "#425AEF"
+  text_selection: "#2128bd"
+  hr_color: "#4259ef23"
+  toc_color: "#425AEF"
+  meta_theme_color_light: "#f7f9fe"
+  meta_theme_color_dark: "#18171d"
+
+# 动效：只用主题自带的细腻动效，不再叠加自定义星空/点击特效
+canvas_ribbon:
+  enable: false
+canvas_fluttering_ribbon:
+  enable: false
+canvas_nest:
+  enable: false
+activate_power_mode:
+  enable: false
+fireworks:
+  enable: false
+click_heart:
+  enable: false
+ClickShowText:
+  enable: false
+
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: 1
+
+fancybox: true
+pjax:
+  enable: true
+instantpage: true
+
+lazyload:
+  enable: true
+  field: site
+  blur: true
+  progressive: true
+
+local_search:
+  enable: true
+  preload: true
+
+aplayerInject:
+  enable: false
+
+snackbar:
+  enable: true
+  position: top-center
+  bg_light: "#425AEF"
+  bg_dark: "#1f1f1f"
+
+dynamicEffect:
+  postTopWave: true
+  postTopRollZoomInfo: false
+  pageCommentsRollZoom: false
+
+peoplecanvas:
+  enable: false
+
+inject:
+  head:
+    - '<link rel="stylesheet" href="/css/anzhiyu-final.css">'

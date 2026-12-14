@@ -1,0 +1,24 @@
+/* 最终排版收尾：只保留必要的自定义，不再叠加星空/点击特效。 */
+
+/* 首页顶部“荐”卡片会和下方文章列表重复；隐藏它，保留问候语和分类快捷入口。 */
+#home_top .topGroup {
+  display: none !important;
+}
+
+#recent-posts {
+  padding-top: 28px;
+}
+
+/* 文章列表封面使用本地 SVG，统一圆角和裁切。 */
+.recent-post-item .post_cover {
+  overflow: hidden;
+}
+
+.recent-post-item .post_cover img {
+  object-fit: cover;
+}
+
+/* 分类/标签页是主题原生模板，给一点呼吸空间。 */
+#tag-page-tags {
+  margin-top: 28px;
+}

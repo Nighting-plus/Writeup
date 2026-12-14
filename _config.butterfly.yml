@@ -1,0 +1,132 @@
+# Butterfly 主题配置（本地星空预览）
+# 只写覆盖项，其余用主题默认值。
+
+nav:
+  display_title: true
+  display_post_title: true
+  fixed: true
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder
+  标签: /tags/ || fas fa-tags
+  Spark CTF: /spark-ctf/ || fas fa-flag
+
+social:
+  fab fa-github: https://github.com/Nighting-plus/Writeup || GitHub || '#24292e'
+
+favicon: /img/favicon.svg
+
+avatar:
+  img: /img/avatar.svg
+  effect: true
+
+# 星空封面与全站背景
+disable_top_img: false
+default_top_img: /img/starry-bg.svg
+index_img: /img/starry-bg.svg
+archive_img: /img/starry-bg.svg
+background: '#070b1a'
+
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  default_cover: /img/starry-bg.svg
+
+# 首页
+subtitle:
+  enable: true
+  effect: true
+  source: false
+  sub:
+    - 'CTF Writeups'
+    - 'Web / Pwn / Reverse'
+    - '把思路留下来'
+index_layout: 3
+index_site_info_top: '32%'
+index_top_img_height: '100vh'
+
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+  post:
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# 代码块
+code_blocks:
+  theme: darker
+  macStyle: true
+  height_limit: 420
+  word_wrap: true
+  copy: true
+  language: true
+  shrink: true
+  fullpage: false
+
+# 阅读体验
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: false
+display_mode: dark
+rightside_scroll_percent: true
+readmode: true
+enter_transitions: true
+copy:
+  enable: true
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+
+busuanzi:
+  site_uv: false
+  site_pv: false
+  page_pv: false
+
+# 动效：Three.js 星空 + 自定义点击冲击波；关闭模板烟花
+canvas_nest:
+  enable: false
+fireworks:
+  enable: false
+  zIndex: 9999
+  mobile: false
+pjax:
+  enable: true
+instantpage: true
+
+lazyload:
+  enable: true
+  native: true
+  field: post
+lightbox: fancybox
+
+preloader:
+  enable: true
+  source: 2
+
+# 自定义样式与星空脚本
+inject:
+  head:
+    - '<link rel="stylesheet" href="/css/custom.css">'
+  bottom:
+    - '<script src="/js/vendor/three.min.js"></script>'
+    - '<script src="/js/starry.js" defer></script>'
+    - '<script src="/js/click-fx.js" defer></script>'
