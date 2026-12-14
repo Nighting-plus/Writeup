@@ -42,7 +42,7 @@ favicon: /img/favicon.svg
 
 avatar:
   img: /img/avatar.jpg
-  effect: true
+  effect: false
 
 preloader:
   enable: true
